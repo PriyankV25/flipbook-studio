@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipbook Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">📖 Flipbook Studio</div>
+
+    <div class="actions">
+      <input
+        type="text"
+        id="bookTitle"
+        value="My Pokemon Gallery"
+        placeholder="Book title"
+      >
+
+      <span id="saveStatus">Saved</span>
+
+      <button id="saveBtn">Save</button>
+      <button id="exportBtn" class="primary">Export</button>
+    </div>
+  </header>
+
+  <!-- Text formatting controls -->
+  <div id="editorControls">
+
+    <select id="fontName">
+      <option value="Arial">Arial</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Verdana">Verdana</option>
+    </select>
+
+    <select id="fontSize">
+      <option value="2">10 pt</option>
+      <option value="3" selected>12 pt</option>
+      <option value="4">14 pt</option>
+      <option value="5">18 pt</option>
+      <option value="6">24 pt</option>
+      <option value="7">32 pt</option>
+    </select>
+
+    <button data-command="bold"><b>B</b></button>
+    <button data-command="italic"><i>I</i></button>
+    <button data-command="underline"><u>U</u></button>
+    <button data-command="strikeThrough"><s>S</s></button>
+
+    <input type="color" id="textColor" value="#202938">
+
+    <button data-command="justifyLeft">Left</button>
+    <button data-command="justifyCenter">Center</button>
+    <button data-command="justifyRight">Right</button>
+
+    <button data-command="insertUnorderedList">• List</button>
+    <button data-command="insertOrderedList">1. List</button>
+
+    <select id="blockFormat">
+      <option value="P">Paragraph</option>
+      <option value="H1">Heading 1</option>
+      <option value="H2">Heading 2</option>
+      <option value="H3">Heading 3</option>
+      <option value="BLOCKQUOTE">Quote</option>
+    </select>
+
+    <button id="linkBtn">🔗 Link</button>
+    <button id="imageBtn">🖼 Image</button>
+
+    <input
+      type="file"
+      id="imageInput"
+      accept="image/*"
+      hidden
+    >
+
+  </div>
+
+  <main class="workspace">
+
+    <!-- Book controls: visible only when book is open -->
+    <div id="bookToolbar" class="book-toolbar">
+
+      <button id="addPageBtn" class="primary">
+        + Add Page
+      </button>
+
+      <button id="removePageBtn">
+        Remove Page
+      </button>
+
+      <button id="prevBtn">← Previous</button>
+      <button id="nextBtn">Next →</button>
+
+      <button id="closeBookBtn">Close Book</button>
+
+      <span id="pageIndicator">Book closed</span>
+
+    </div>
+
+    <!-- Actual animated book -->
+    <div class="book-stage">
+      <div id="flipbook"></div>
+    </div>
+
+    <div class="preview-message">
+      Click or drag the book cover to open it.
+      Edit text directly on the pages.
+    </div>
+
+  </main>
+
+  <script src="jquery.js"></script>
+  <script src="turn.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
